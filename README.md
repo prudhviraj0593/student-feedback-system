@@ -1,16 +1,97 @@
-# React + Vite
+# Student Feedback System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + Vite application for managing student enrollment, assignments, feedback, and resources.
 
-Currently, two official plugins are available:
+## Project Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+This project is a small education dashboard built with:
 
-## React Compiler
+- React 19
+- Vite
+- React Router DOM
+- Tailwind CSS
+- Recharts
+- Open Library API integration for resource search
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Main Features
 
-## Expanding the ESLint configuration
+### Student Dashboard
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- View available courses
+- Enroll in courses
+- Upload assignment submissions
+- Delete submitted assignments
+- Submit course feedback with star rating and comment
+- Access a `Resources` tab that searches books using the Open Library API
+
+### Admin Dashboard
+
+- Manage courses
+- Add assignments to courses
+- View student submissions
+- Review feedback from students
+
+### Authentication Pages
+
+- Login page
+- Register page
+
+## Project Structure
+
+- `src/App.jsx` - Application routing
+- `src/main.jsx` - Vite entry point
+- `src/pages/Login.jsx` - Login page
+- `src/pages/Register.jsx` - Registration page
+- `src/pages/StudentDashboard.jsx` - Student dashboard and experience
+- `src/pages/AdminDashboard.jsx` - Admin course and feedback management
+- `src/components/Sidebar.jsx` - Sidebar navigation
+- `src/components/RatingStars.jsx` - Rating input component
+- `src/components/BookSearch.jsx` - Open Library resource search integration
+- `src/components/Charts.jsx` - Chart display component
+- `src/components/StatsCard.jsx` - Dashboard statistic cards
+
+## Third-Party API Integration
+
+The `BookSearch` component uses the Open Library API to search books by title, author, or keyword.
+
+Example API call used in the project:
+
+```js
+fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(query)}`)
+```
+
+## Local Storage Usage
+
+This app stores user, course, submission, and feedback data in `localStorage` so the experience persists between reloads.
+
+## Installation
+
+```bash
+npm install
+```
+
+## Development
+
+```bash
+npm run dev
+```
+
+Open the app in your browser at `http://localhost:5173`.
+
+## Build
+
+```bash
+npm run build
+```
+
+## Lint
+
+```bash
+npm run lint
+```
+
+## Notes
+
+- The app is currently built for client-side use and uses browser storage instead of a backend server.
+- The Open Library search feature is free and does not require an API key.
+- The admin and student dashboards are part of the same React application with separate routes.

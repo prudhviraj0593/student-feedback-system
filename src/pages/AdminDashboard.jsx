@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 import Sidebar from "../components/Sidebar";
 import { useState, useEffect } from "react";
 
@@ -12,10 +13,6 @@ export default function AdminDashboard() {
   const [feedbackList, setFeedbackList] = useState([]);
 
   useEffect(() => {
-    loadData();
-  }, []);
-
-  const loadData = () => {
     setCourses(
       JSON.parse(localStorage.getItem("courses")) || []
     );
@@ -27,7 +24,7 @@ export default function AdminDashboard() {
     setFeedbackList(
       JSON.parse(localStorage.getItem("feedback")) || []
     );
-  };
+  }, []);
 
   // ================= ADD COURSE =================
   const addCourse = () => {

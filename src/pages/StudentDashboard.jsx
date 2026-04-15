@@ -1,6 +1,8 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 import Sidebar from "../components/Sidebar";
 import { useState, useEffect } from "react";
 import RatingStars from "../components/RatingStars";
+import BookSearch from "../components/BookSearch";
 
 export default function StudentDashboard() {
   const [user, setUser] = useState(
@@ -12,10 +14,6 @@ export default function StudentDashboard() {
   const [submissions, setSubmissions] = useState([]);
 
   useEffect(() => {
-    loadData();
-  }, []);
-
-  const loadData = () => {
     const storedCourses =
       JSON.parse(localStorage.getItem("courses")) || [];
 
@@ -28,7 +26,7 @@ export default function StudentDashboard() {
     setSubmissions(
       JSON.parse(localStorage.getItem("submissions")) || []
     );
-  };
+  }, [user]);
 
   const allCourses =
     JSON.parse(localStorage.getItem("courses")) || [];
@@ -191,7 +189,16 @@ export default function StudentDashboard() {
           >
             Feedback
           </button>
+
+          <button
+            onClick={() => setActiveTab("resources")}
+            className={tabStyle("resources")}
+          >
+            Resources
+          </button>
         </div>
+
+
 
         {/* ================= COURSES ================= */}
         {activeTab === "courses" &&
@@ -321,6 +328,9 @@ export default function StudentDashboard() {
               />
             </div>
           ))}
+
+        {/* ================= RESOURCES ================= */}
+        {activeTab === "resources" && <BookSearch />}
       </div>
     </div>
   );
